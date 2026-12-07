@@ -53,7 +53,8 @@
   {{/* The path comes from `params.background_video` in hugo.yaml. Its case must match the
        file in static/ exactly: GitHub Pages is case-sensitive, Windows is not. */}}
   {{ with site.Params.background_video }}
-  <video id="homePageBackgroundVideo" autoplay muted loop playsinline>
+  <video id="homePageBackgroundVideo" autoplay muted loop playsinline
+    {{ with site.Params.background_video_poster }}poster="{{ . | relURL }}"{{ end }}>
     <source src="{{ . | relURL }}" type="video/mp4">
   </video>
   {{ end }}
@@ -65,7 +66,7 @@
     <h2 class="greeting-subtitle">{{ $author.subtitle }}</h2>
     {{ end }}
     <div class="typing-carousel">
-      <span id="typed" class="typed"></span>
+      <span id="ityped" class="ityped"></span>
       <span class="ityped-cursor"></span>
     </div>
     <ul id="typing-carousel-data">
@@ -81,7 +82,7 @@
     {{ if .section.id }}
     {{ $sectionID = .section.id }}
     {{ end }}
-    <a href="#{{ $sectionID }}" class="arrow-center" aria-label="{{ i18n " read" }} {{ i18n "more" }} - {{ $name }}"> <i
+    <a href="#{{ $sectionID }}" class="arrow-center" aria-label="{{ i18n "read" }} {{ i18n "more" }} - {{ $name }}"> <i
         class="arrow bounce fa fa-chevron-down"></i></a>
     {{ end }}
     {{ end }}

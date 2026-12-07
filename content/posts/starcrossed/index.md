@@ -52,6 +52,6 @@ You can also email me directly at arrccc.dev@gmail.com.
 
 [LinkedIn](https://www.linkedin.com/in/arrccc-dev/)
 
-[GitHub](https://github.com/arrccc-dev)
+[GitHub](https://github.com/liquidsoleil)
 
 [Itch.io](https://arrccc.itch.io/)

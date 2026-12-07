@@ -1,0 +1,24 @@
+{{/* Override of the theme's opengraph.html. The theme prints the image path as given, but
+     images under assets/ are only published once Hugo has processed them, so that path
+     returned 404. This resolves the image as a resource and prints its absolute URL, which
+     link previews need. */}}
+{{ $data        :=  index site.Data site.Language.Lang }}
+{{ $title       :=  $data.site.openGraph.title | default site.Title }}
+{{ $type        :=  $data.site.openGraph.type | default "website" }}
+{{ $description :=  $data.site.openGraph.description | default $data.site.description }}
+{{ $image       :=  $data.site.openGraph.image | default $data.author.image }}
+{{ $url         :=  $data.site.openGraph.url | default site.BaseURL }}
+
+{{ $imageURL := "" }}
+{{ with $image }}
+  {{ $imageURL = . | absURL }}
+  {{ with resources.Get . }}
+    {{ $imageURL = .Permalink }}
+  {{ end }}
+{{ end }}
+
+<meta property="og:title" content="{{ $title }}"/>
+<meta property="og:type" content="{{ $type }}"/>
+<meta property="og:description" content="{{ $description }}"/>
+{{ with $imageURL }}<meta property="og:image" content="{{ . }}">{{ end }}
+<meta property="og:url" content="{{ $url }}">

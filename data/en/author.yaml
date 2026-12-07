@@ -9,8 +9,9 @@ image: "images/author/arc_hand_logo.png"
 contactInfo:
   email: "arrccc.dev@gmail.com"
   phone: "+1 801 318 7461"
-  github: https://github.com/arrccc-dev
-  linkedin: https://www.linkedin.com/in/arrccc-dev/
+  # user names only: the theme adds https://github.com/ and https://www.linkedin.com/in/
+  github: liquidsoleil
+  linkedin: arrccc-dev
 
 # some summary about what you do
 summary:
