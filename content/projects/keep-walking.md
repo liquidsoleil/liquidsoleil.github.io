@@ -1,5 +1,6 @@
 ---
 title: "Keep Walking"
+date: 2024-05-01
 description: "An experimental walking simulator emulating the paranoia of walking home alone at night as a woman."
 hero: "/images/sections/projects/KeepWalkingScreenshot.png"
 ---

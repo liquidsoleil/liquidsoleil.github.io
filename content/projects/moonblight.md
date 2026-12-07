@@ -1,5 +1,6 @@
 ---
 title: "Moonblight"
+date: 2022-03-01
 description: "A bullet hell with three levels ramping in difficulty in a boss-style battle."
 hero: "/images/sections/projects/MOONBLIGHTSCREEN.png"
 ---

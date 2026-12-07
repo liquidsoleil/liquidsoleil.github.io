@@ -1,5 +1,6 @@
 ---
 title: "Us Five Forever"
+date: 2025-08-01
 description: "Still in production! Us Five Forever is a painterly RPG about 5 college friends, death, and parties."
 hero: "/images/sections/projects/SundayStudiosUpcomingGame.jpg"
 ---

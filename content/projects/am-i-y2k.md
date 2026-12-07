@@ -1,5 +1,6 @@
 ---
 title: "Am I Y2K?"
+date: 2025-03-01
 description: "A keyboard-clacking, spam-sending, soul-collecting web game with adaptive music and comedic wit."
 hero: "/images/sections/projects/itchio_amiy2k.png"
 ---

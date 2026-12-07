@@ -1,5 +1,6 @@
 ---
 title: "Starcrossed"
+date: 2022-02-01
 description: "A gravity-based infinite arcade local co-op about two black holes and their love for Earth."
 hero: "/images/sections/projects/STARCROSSEDCOVER.png"
 ---

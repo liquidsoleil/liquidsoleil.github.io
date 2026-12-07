@@ -1,5 +1,6 @@
 ---
 title: "Hermes' Runner"
+date: 2025-05-01
 description: "A fast-paced parkour game in an alternate-universe Greek city shaped by a hyper-capitalist Pantheon."
 hero: "/images/sections/projects/Hermes_MainCapsule.png"
 ---
