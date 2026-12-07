@@ -105,3 +105,10 @@ html[data-theme='dark'] .top-navbar.transparent-navbar .feather-menu {
     @include transition();
   }
 }
+/* Photo next to the bio in the About section (set by `image` in data/en/sections/about.yaml) */
+.about-section .about-photo {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 1rem;
+}
