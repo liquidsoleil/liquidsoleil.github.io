@@ -39,26 +39,69 @@
 
 <div class="container-fluid home" id="home">
   <style>
-    #homePageBackgroundVideo {
+    /* The stage holds the background video. Normally it sits behind the page; with .is-open
+       it covers everything (and goes to real full screen where the browser allows it). */
+    .home { position: relative; }
+    #homeVideoStage {
       position: fixed;
-      right: 0;
-      bottom: 0;
-      min-width: 100%;
-      min-height: 100%;
+      inset: 0;
       z-index: -1;
+    }
+    #homePageBackgroundVideo {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
+    /* The video file is not darkened, so that it looks right in full screen. This darkens it
+       as the background, to keep the white heading readable. */
+    #homeVideoStage + .background { background-color: rgba(0, 0, 0, 0.28); }
+    #homeVideoStage.is-open {
+      z-index: 2147483000; /* above the theme's navbar */
+      background: #000;
+    }
+    #homeVideoStage.is-open #homePageBackgroundVideo { object-fit: contain; }
+    html.home-video-open { overflow: hidden; }
+    .home-video-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      cursor: pointer;
+    }
+    .home-video-btn:hover,
+    .home-video-btn:focus-visible { background: #000; outline: 3px solid #fff; outline-offset: 2px; }
+    .home-video-btn svg { width: 1.5rem; height: 1.5rem; }
+    #homeVideoOpen { position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 2; }
+    #homeVideoClose { display: none; position: absolute; top: 1.25rem; right: 1.25rem; width: 3.5rem; height: 3.5rem; }
+    #homeVideoClose svg { width: 1.75rem; height: 1.75rem; }
+    #homeVideoStage.is-open #homeVideoClose { display: flex; }
   </style>
   <span class="on-the-fly-behavior"></span>
   {{/* The path comes from `params.background_video` in hugo.yaml. Its case must match the
        file in static/ exactly: GitHub Pages is case-sensitive, Windows is not. */}}
   {{ with site.Params.background_video }}
-  <video id="homePageBackgroundVideo" autoplay muted loop playsinline
-    {{ with site.Params.background_video_poster }}poster="{{ . | relURL }}"{{ end }}>
-    <source src="{{ . | relURL }}" type="video/mp4">
-  </video>
+  <div id="homeVideoStage">
+    <video id="homePageBackgroundVideo" autoplay muted loop playsinline
+      {{ with site.Params.background_video_poster }}poster="{{ . | relURL }}"{{ end }}>
+      <source src="{{ . | relURL }}" type="video/mp4">
+    </video>
+    <button type="button" id="homeVideoClose" class="home-video-btn" aria-label="Close video" title="Close video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
   {{ end }}
   <div id="homePageBackgroundImageDivStyled" class="background container-fluid"></div>
+  {{ if site.Params.background_video }}
+  <button type="button" id="homeVideoOpen" class="home-video-btn" aria-label="Play video full screen with sound" title="Play video full screen with sound">
+    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z"/><path fill="none" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+  {{ end }}
   <div class="container content text-center">
     <img src="{{ $authorImage.RelPermalink }}" class="rounded-circle mx-auto d-block img-fluid" alt="Author Image" />
     <h1 class="greeting"> {{ $author.greeting }} {{ $name }}</h1>
@@ -87,4 +130,67 @@
     {{ end }}
     {{ end }}
   </div>
+  {{ if site.Params.background_video }}
+  <script>
+    /* The speaker button plays the background video from the start, with sound, over the whole
+       page; the X button or Esc goes back. Real full screen is asked for as an extra: where the
+       browser refuses it (iPhone), the video still covers the page. */
+    (function () {
+      var stage = document.getElementById('homeVideoStage');
+      var video = document.getElementById('homePageBackgroundVideo');
+      var openBtn = document.getElementById('homeVideoOpen');
+      var closeBtn = document.getElementById('homeVideoClose');
+      if (!stage || !video || !openBtn || !closeBtn) { return; }
+      var isOpen = false;
+
+      function fullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+      function quiet(promise) {
+        if (promise && promise.catch) { promise.catch(function () {}); }
+      }
+      function open() {
+        if (isOpen) { return; }
+        isOpen = true;
+        stage.classList.add('is-open');
+        document.documentElement.classList.add('home-video-open');
+        video.muted = false;
+        video.currentTime = 0;
+        quiet(video.play());
+        var request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if (request) {
+          try { quiet(request.call(stage)); } catch (e) {}
+        }
+        closeBtn.focus();
+      }
+      function close() {
+        if (!isOpen) { return; }
+        isOpen = false;
+        video.muted = true;
+        stage.classList.remove('is-open');
+        document.documentElement.classList.remove('home-video-open');
+        if (fullscreenElement()) {
+          var exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) {
+            try { quiet(exit.call(document)); } catch (e) {}
+          }
+        }
+        quiet(video.play());
+        openBtn.focus();
+      }
+      function onFullscreenChange() {
+        /* Esc in real full screen does not reach keydown: this is what catches it. */
+        if (!fullscreenElement()) { close(); }
+      }
+
+      openBtn.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { close(); }
+      });
+      document.addEventListener('fullscreenchange', onFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    })();
+  </script>
+  {{ end }}
 </div>

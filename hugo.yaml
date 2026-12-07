@@ -78,9 +78,9 @@ params:
   # When set, the site will use this video as a full-screen background (autoplay, muted, loop).
   # Point this at a file in `static/` (for example: /videos/background.mp4)
   # File names are case-sensitive on GitHub Pages: write them exactly as they are on disk.
-  background_video: /videos/HomeIs_Textless.mp4
+  background_video: /videos/games_reel.mp4
   # Still image shown while the video loads, or if it cannot play (first frame of the video).
-  background_video_poster: /videos/HomeIs_Textless_poster.jpg
+  background_video_poster: /videos/games_reel_poster.jpg
   # Background image of the landing page for dark theme
   #darkBackground: /images/site/background.jpg
 
