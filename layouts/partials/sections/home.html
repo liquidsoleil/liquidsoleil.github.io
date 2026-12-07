@@ -50,9 +50,13 @@
     }
   </style>
   <span class="on-the-fly-behavior"></span>
+  {{/* The path comes from `params.background_video` in hugo.yaml. Its case must match the
+       file in static/ exactly: GitHub Pages is case-sensitive, Windows is not. */}}
+  {{ with site.Params.background_video }}
   <video id="homePageBackgroundVideo" autoplay muted loop playsinline>
-    <source src="/videos/HomeIS_Textless.mp4" type="video/mp4">
+    <source src="{{ . | relURL }}" type="video/mp4">
   </video>
+  {{ end }}
   <div id="homePageBackgroundImageDivStyled" class="background container-fluid"></div>
   <div class="container content text-center">
     <img src="{{ $authorImage.RelPermalink }}" class="rounded-circle mx-auto d-block img-fluid" alt="Author Image" />
